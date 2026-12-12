@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "N.S.R Poultry Farms & Feeds - Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API testing collection for N.S.R Poultry Farms & Feeds ERP Backend"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@nsrpoultry.local\",\n  \"password\": \"NsrDev@2026!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Poultry",
+      "item": [
+        {
+          "name": "Create Chick Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/poultry/chicks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"CHICK-101\",\n  \"supplier\": \"Sri Sai Hatcheries\",\n  \"purchaseDate\": \"2026-12-01\",\n  \"initialQuantity\": 1000\n}"
+            }
+          }
+        },
+        {
+          "name": "Split & Transfer Grower Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/poultry/batch-transfers/split",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"growerBatchId\": \"<GROWER_ID>\",\n  \"transferDate\": \"2026-12-10\",\n  \"splits\": [\n    { \"subBatchCode\": \"B001-A\", \"targetLayerBuildingId\": \"<LAYER1_ID>\", \"quantity\": 500 },\n    { \"subBatchCode\": \"B001-B\", \"targetLayerBuildingId\": \"<LAYER2_ID>\", \"quantity\": 500 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Consolidated Daily Layer Entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/poultry/egg-production/daily-consolidated",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productionDate\": \"2026-12-12\",\n  \"entries\": [\n    {\n      \"layerBuilding\": \"<LAYER1_ID>\",\n      \"singleYolkCount\": 400,\n      \"doubleYolkCount\": 20,\n      \"crackedEggCount\": 5,\n      \"rottenEggCount\": 2,\n      \"dailyMortality\": 1,\n      \"feedSuppliedKg\": 120\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Pending Stock Verifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/poultry/stock-verification/pending"
+          }
+        },
+        {
+          "name": "Approve Stock Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/poultry/stock-verification/<VERIFICATION_ID>/approve",
+            "body": { "mode": "raw", "raw": "{\n  \"remarks\": \"Verified physical counts\"\n}" }
+          }
+        },
+        {
+          "name": "Reverse Egg Productivity Calculation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/poultry/stock/reverse-productivity",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-12\",\n  \"physicalClosingStock\": 4000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feed",
+      "item": [
+        {
+          "name": "Create Purchase",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/feed/purchases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier\": \"<SUPPLIER_ID>\",\n  \"purchaseDate\": \"2026-12-12\",\n  \"items\": [{ \"rawMaterial\": \"<RM_ID>\", \"quantity\": 1000, \"rate\": 25 }]\n}"
+            }
+          }
+        },
+        {
+          "name": "Execute Feed Production",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/feed/production",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formulaId\": \"<FORMULA_ID>\",\n  \"productionDate\": \"2026-12-12\",\n  \"quantityTonnes\": 2\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Reports",
+      "item": [
+        {
+          "name": "Poultry Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/poultry"
+          }
+        },
+        {
+          "name": "Feed Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/feed"
+          }
+        },
+        {
+          "name": "Export Poultry Report (Excel)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/poultry?reportType=sales&exportFormat=xlsx"
+          }
+        },
+        {
+          "name": "Export Feed Report (PDF)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/feed?reportType=stock-status&exportFormat=pdf"
+          }
+        }
+      ]
+    }
+  ]
+}
