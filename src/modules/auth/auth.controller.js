@@ -20,6 +20,7 @@ const login = asyncHandler(async (req, res) => {
     data: {
       token: result.token,
       user: result.user,
+      permissions: result.permissions,
     },
   });
 });

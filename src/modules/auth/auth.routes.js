@@ -34,5 +34,8 @@ router.post('/logout', authenticate, controller.logout);
 router.post('/change-password', authenticate, validate({ body: changePasswordSchema }), controller.changePassword);
 router.get('/profile', authenticate, controller.getProfile);
 router.patch('/profile', authenticate, validate({ body: updateProfileSchema }), controller.updateProfile);
+router.get('/me', authenticate, controller.getProfile);
+router.put('/me', authenticate, validate({ body: updateProfileSchema }), controller.updateProfile);
+router.patch('/me', authenticate, validate({ body: updateProfileSchema }), controller.updateProfile);
 
 module.exports = router;

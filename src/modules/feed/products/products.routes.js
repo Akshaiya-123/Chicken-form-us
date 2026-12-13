@@ -19,5 +19,6 @@ router.get('/', requirePermissions(perm(MODULES.FEED_PRODUCTS, ACTIONS.READ)), v
 router.post('/', requirePermissions(perm(MODULES.FEED_PRODUCTS, ACTIONS.CREATE)), validate({ body: createProductSchema }), controller.createProduct);
 router.get('/:id', requirePermissions(perm(MODULES.FEED_PRODUCTS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getProduct);
 router.patch('/:id', requirePermissions(perm(MODULES.FEED_PRODUCTS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateProductSchema }), controller.updateProduct);
+router.put('/:id', requirePermissions(perm(MODULES.FEED_PRODUCTS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateProductSchema }), controller.updateProduct);
 
 module.exports = router;

@@ -18,6 +18,8 @@ router.get('/', requirePermissions(perm(MODULES.ROLES, ACTIONS.READ)), controlle
 router.post('/', requirePermissions(perm(MODULES.ROLES, ACTIONS.CREATE)), validate({ body: createRoleSchema }), controller.createRole);
 router.get('/:id', requirePermissions(perm(MODULES.ROLES, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getRole);
 router.patch('/:id', requirePermissions(perm(MODULES.ROLES, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateRoleSchema }), controller.updateRole);
+router.put('/:id', requirePermissions(perm(MODULES.ROLES, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateRoleSchema }), controller.updateRole);
+router.put('/:id/permissions', requirePermissions(perm(MODULES.ROLES, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateRoleSchema }), controller.updateRole);
 router.delete('/:id', requirePermissions(perm(MODULES.ROLES, ACTIONS.DELETE)), validate({ params: objectIdParamSchema }), controller.deleteRole);
 
 module.exports = router;

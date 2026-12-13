@@ -18,6 +18,7 @@ const router = express.Router();
 router.use(authenticate);
 
 router.post('/submit', requirePermissions(perm(MODULES.STOCK_VERIFICATION, ACTIONS.CREATE)), validate({ body: submitVerificationSchema }), controller.submitEntry);
+router.get('/', requirePermissions(perm(MODULES.STOCK_VERIFICATION, ACTIONS.READ)), validate({ query: listVerificationQuerySchema }), controller.getHistory);
 router.get('/pending', requirePermissions(perm(MODULES.STOCK_VERIFICATION, ACTIONS.READ)), validate({ query: listVerificationQuerySchema }), controller.getPending);
 router.get('/history', requirePermissions(perm(MODULES.STOCK_VERIFICATION, ACTIONS.READ)), validate({ query: listVerificationQuerySchema }), controller.getHistory);
 router.get('/:id', requirePermissions(perm(MODULES.STOCK_VERIFICATION, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getDetails);

@@ -19,6 +19,7 @@ router.get('/', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.READ)), valid
 router.post('/', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.CREATE)), validate({ body: createCustomerSchema }), controller.createCustomer);
 router.get('/:id', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getCustomer);
 router.patch('/:id', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateCustomerSchema }), controller.updateCustomer);
+router.put('/:id', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateCustomerSchema }), controller.updateCustomer);
 router.get('/:id/outstanding', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getOutstanding);
 router.get('/:id/sales-history', requirePermissions(perm(MODULES.CUSTOMERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getSalesHistory);
 

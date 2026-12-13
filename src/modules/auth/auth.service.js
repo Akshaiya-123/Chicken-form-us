@@ -36,6 +36,42 @@ const sanitizeUserPayload = (userDoc, effectivePermissions = []) => ({
   permissions: effectivePermissions,
 });
 
+const FRONTEND_PERMISSION_MAP = {
+  'dashboard:read': ['farm.dashboard.view', 'feed.dashboard.view'],
+  'poultry.chicks:read': ['farm.chicks.view'],
+  'poultry.growers:read': ['farm.growers.view'],
+  'poultry.batchTransfers:create': ['farm.growers.transfer'],
+  'poultry.layers:read': ['farm.layers.view'],
+  'poultry.eggProduction:read': ['farm.eggs.view'],
+  'poultry.eggProduction:create': ['farm.daily_entry.create'],
+  'poultry.eggStock:read': ['farm.egg_stock.view'],
+  'poultry.mandalSales:read': ['farm.sales.view', 'farm.mandal_sales.view'],
+  'poultry.mandalSales:update': ['farm.sales.discount'],
+  'poultry.directSales:read': ['farm.direct_sales.view'],
+  'poultry.mandals:read': ['farm.mandals.view'],
+  'poultry.trips:read': ['farm.trips.view'],
+  'poultry.customers:read': ['farm.customers.view'],
+  'poultry.doctors:read': ['farm.doctors.view'],
+  'poultry.vaccines:read': ['farm.vaccines.view'],
+  'poultry.expenses:read': ['farm.expenses.view'],
+  'poultry.attendance:read': ['farm.attendance.view'],
+  'poultry.stockVerification:read': ['farm.verification.view'],
+  'reports:read': ['reports.view', 'feed.reports.view'],
+  'feed.suppliers:read': ['feed.suppliers.view'],
+  'feed.products:read': ['feed.materials.view'],
+  'feed.medicines:read': ['feed.medicines.view'],
+  'feed.purchases:read': ['feed.purchases.view'],
+  'feed.weighments:read': ['feed.weighment.view'],
+  'feed.qualityChecks:read': ['feed.quality.view'],
+  'feed.rejections:read': ['feed.rejections.view'],
+  'feed.formulas:read': ['feed.formulas.view'],
+  'feed.production:read': ['feed.production.view'],
+  'feed.stock:read': ['feed.stock.view'],
+  'feed.receipts:read': ['feed.payments.view'],
+  'users:read': ['admin.users.view'],
+  'roles:read': ['admin.roles.view', 'admin.permissions.view', 'admin.settings.view'],
+};
+
 const computePermissionsArray = (user) => {
   const set = new Set(Array.isArray(user.role?.permissions) ? user.role.permissions : []);
   if (Array.isArray(user.extraPermissions)) {
@@ -44,6 +80,18 @@ const computePermissionsArray = (user) => {
   if (Array.isArray(user.deniedPermissions)) {
     user.deniedPermissions.forEach((p) => set.delete(p));
   }
+
+  for (const key of Array.from(set)) {
+    const mapped = FRONTEND_PERMISSION_MAP[key];
+    if (mapped) {
+      mapped.forEach((alias) => set.add(alias));
+    }
+  }
+
+  if (user.role?.slug === 'super-admin') {
+    set.add('*');
+  }
+
   return Array.from(set);
 };
 
@@ -86,6 +134,7 @@ const login = async ({ email, password }, req) => {
   return {
     token,
     user: sanitizeUserPayload(user, permissions),
+    permissions,
   };
 };
 

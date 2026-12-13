@@ -19,5 +19,6 @@ router.get('/', requirePermissions(perm(MODULES.FEED_MEDICINES, ACTIONS.READ)), 
 router.post('/', requirePermissions(perm(MODULES.FEED_MEDICINES, ACTIONS.CREATE)), validate({ body: createMedicineSchema }), controller.createMedicine);
 router.get('/:id', requirePermissions(perm(MODULES.FEED_MEDICINES, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getMedicine);
 router.patch('/:id', requirePermissions(perm(MODULES.FEED_MEDICINES, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateMedicineSchema }), controller.updateMedicine);
+router.put('/:id', requirePermissions(perm(MODULES.FEED_MEDICINES, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateMedicineSchema }), controller.updateMedicine);
 
 module.exports = router;

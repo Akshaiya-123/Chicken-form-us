@@ -15,6 +15,7 @@ router.get('/', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.READ)), validat
 router.post('/', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.CREATE)), validate({ body: createDoctorSchema }), controller.createDoctor);
 router.get('/:id', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getDoctor);
 router.patch('/:id', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateDoctorSchema }), controller.updateDoctor);
+router.put('/:id', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateDoctorSchema }), controller.updateDoctor);
 router.post('/:id/visits', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.CREATE)), validate({ params: objectIdParamSchema, body: addVisitSchema }), controller.addVisit);
 router.get('/:id/visits', requirePermissions(perm(MODULES.DOCTORS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getVisits);
 

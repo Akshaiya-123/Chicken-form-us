@@ -21,6 +21,7 @@ router.get('/', requirePermissions(perm(MODULES.MANDALS, ACTIONS.READ)), validat
 router.post('/', requirePermissions(perm(MODULES.MANDALS, ACTIONS.CREATE)), validate({ body: createMandalSchema }), controller.createMandal);
 router.get('/:id', requirePermissions(perm(MODULES.MANDALS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getMandal);
 router.patch('/:id', requirePermissions(perm(MODULES.MANDALS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateMandalSchema }), controller.updateMandal);
+router.put('/:id', requirePermissions(perm(MODULES.MANDALS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateMandalSchema }), controller.updateMandal);
 
 router.get('/:id/customers', requirePermissions(perm(MODULES.MANDALS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getMandalCustomers);
 router.post('/:id/customers', requirePermissions(perm(MODULES.MANDALS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: assignCustomersSchema }), controller.assignCustomers);

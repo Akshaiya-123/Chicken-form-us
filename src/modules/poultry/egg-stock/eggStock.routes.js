@@ -18,6 +18,7 @@ router.use(authenticate);
 router.get('/', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.READ)), controller.getCurrentStock);
 router.get('/history', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.READ)), validate({ query: paginationQuerySchema }), controller.getStockHistory);
 router.get('/ledger', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.READ)), validate({ query: ledgerQuerySchema }), controller.getLedger);
+router.get('/movements', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.READ)), validate({ query: ledgerQuerySchema }), controller.getLedger);
 router.post('/reverse-productivity', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.UPDATE)), validate({ body: reverseProductivitySchema }), controller.recordReverseProductivity);
 router.post('/adjust', requirePermissions(perm(MODULES.EGG_STOCK, ACTIONS.UPDATE)), validate({ body: adjustStockSchema }), controller.adjustStock);
 

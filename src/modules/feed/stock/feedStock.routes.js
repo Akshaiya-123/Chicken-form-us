@@ -10,5 +10,6 @@ router.use(authenticate);
 
 router.get('/', requirePermissions(perm(MODULES.FEED_STOCK, ACTIONS.READ)), controller.getStock);
 router.get('/ledger', requirePermissions(perm(MODULES.FEED_STOCK, ACTIONS.READ)), controller.getLedger);
+router.get('/movements', requirePermissions(perm(MODULES.FEED_STOCK, ACTIONS.READ)), controller.getLedger);
 
 module.exports = router;

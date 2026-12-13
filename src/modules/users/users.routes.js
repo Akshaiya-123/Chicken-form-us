@@ -20,6 +20,7 @@ router.get('/', requirePermissions(perm(MODULES.USERS, ACTIONS.READ)), validate(
 router.post('/', requirePermissions(perm(MODULES.USERS, ACTIONS.CREATE)), validate({ body: createUserSchema }), controller.createUser);
 router.get('/:id', requirePermissions(perm(MODULES.USERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getUser);
 router.patch('/:id', requirePermissions(perm(MODULES.USERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateUserSchema }), controller.updateUser);
+router.put('/:id', requirePermissions(perm(MODULES.USERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateUserSchema }), controller.updateUser);
 router.patch('/:id/status', requirePermissions(perm(MODULES.USERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateStatusSchema }), controller.updateUserStatus);
 router.delete('/:id', requirePermissions(perm(MODULES.USERS, ACTIONS.DELETE)), validate({ params: objectIdParamSchema }), controller.deleteUser);
 

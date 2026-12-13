@@ -14,5 +14,6 @@ router.use(authenticate);
 router.get('/', requirePermissions(perm(MODULES.FEED_REJECTIONS, ACTIONS.READ)), validate({ query: listRejectionQuerySchema }), controller.getRejections);
 router.get('/:id', requirePermissions(perm(MODULES.FEED_REJECTIONS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getRejection);
 router.post('/:id/decide', requirePermissions(perm(MODULES.FEED_REJECTIONS, ACTIONS.APPROVE)), validate({ params: objectIdParamSchema, body: decideRejectionSchema }), controller.decideRejection);
+router.post('/:id/resolve', requirePermissions(perm(MODULES.FEED_REJECTIONS, ACTIONS.APPROVE)), validate({ params: objectIdParamSchema, body: decideRejectionSchema }), controller.decideRejection);
 
 module.exports = router;

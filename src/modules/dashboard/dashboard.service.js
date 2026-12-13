@@ -148,6 +148,18 @@ const getPoultryDashboard = async (query = {}) => {
   const tripExp = tripAgg[0]?.totalAmount || 0;
 
   return {
+    kpis: {
+      totalChicks: chicks.totalChicks,
+      totalGrowers: growers.totalGrowers,
+      totalLayers: layers.totalLayerHens,
+      dailyMortality: chicks.totalApprovedMortality + growers.totalApprovedMortality + prod.layerMortality,
+      dailyEggProduction: prod.totalEggsProduced,
+      totalEggStock: currentEggStock.closingStock,
+      totalEggTrays: currentEggStock.trayCount,
+      todaysSales: mSales.totalAmount + dSales.totalAmount,
+      pendingPayments: mSales.pendingAmount + dSales.pendingAmount,
+      totalExpenses: directExp + tripExp,
+    },
     totalChicks: chicks.totalChicks,
     totalGrowers: growers.totalGrowers,
     totalLayerHens: layers.totalLayerHens,
@@ -250,6 +262,15 @@ const getFeedDashboard = async (query = {}) => {
   ]);
 
   return {
+    kpis: {
+      totalRawMaterialStock: (rawMaterialAgg[0] || { totalStockKg: 0 }).totalStockKg,
+      finishedFeedStock: (feedStockAgg[0] || { totalStockKg: 0 }).totalStockKg,
+      totalPurchases: (purchaseAgg[0] || { totalFinalPayable: 0 }).totalFinalPayable,
+      totalSuppliers: supplierCount,
+      totalProduction: (productionAgg[0] || { totalOutputKg: 0 }).totalOutputKg,
+      pendingPayments: pendingPaymentAgg[0]?.totalPendingPayments || 0,
+      totalExpenses: expenseAgg[0]?.totalAmount || 0,
+    },
     rawMaterialStock: rawMaterialAgg[0] || { totalMaterials: 0, totalStockKg: 0 },
     finishedFeedStock: feedStockAgg[0] || { totalFeedVariants: 0, totalStockKg: 0 },
     purchaseTotals: purchaseAgg[0] || {

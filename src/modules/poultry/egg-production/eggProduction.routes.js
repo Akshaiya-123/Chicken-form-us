@@ -18,6 +18,7 @@ router.use(authenticate);
 
 router.get('/', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.READ)), validate({ query: listProductionQuerySchema }), controller.getProductions);
 router.post('/', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.CREATE)), validate({ body: singleProductionSchema }), controller.createProduction);
+router.post('/bulk', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.CREATE)), validate({ body: consolidatedEntrySchema }), controller.createConsolidated);
 router.post('/daily-consolidated', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.CREATE)), validate({ body: consolidatedEntrySchema }), controller.createConsolidated);
 router.get('/:id', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getProduction);
 router.patch('/:id', requirePermissions(perm(MODULES.EGG_PRODUCTION, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateProductionSchema }), controller.updateProduction);

@@ -32,4 +32,13 @@ router.get(
   controller.getFeedReport
 );
 
+router.get(
+  '/export',
+  requirePermissions(perm(MODULES.REPORTS, ACTIONS.EXPORT)),
+  (req, res, next) => {
+    if (req.query.domain === 'feed') return controller.getFeedReport(req, res, next);
+    return controller.getPoultryReport(req, res, next);
+  }
+);
+
 module.exports = router;

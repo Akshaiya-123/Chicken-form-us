@@ -15,6 +15,7 @@ router.get('/', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.READ)), 
 router.post('/', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.CREATE)), validate({ body: createSupplierSchema }), controller.createSupplier);
 router.get('/:id', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getSupplier);
 router.patch('/:id', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateSupplierSchema }), controller.updateSupplier);
+router.put('/:id', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.UPDATE)), validate({ params: objectIdParamSchema, body: updateSupplierSchema }), controller.updateSupplier);
 router.get('/:id/financials', requirePermissions(perm(MODULES.FEED_SUPPLIERS, ACTIONS.READ)), validate({ params: objectIdParamSchema }), controller.getSupplierFinancials);
 
 module.exports = router;
