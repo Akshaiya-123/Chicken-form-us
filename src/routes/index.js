@@ -14,7 +14,10 @@ const dashboardRoutes = require('../modules/dashboard/dashboard.routes');
 const dashboardController = require('../modules/dashboard/dashboard.controller');
 const reportsRoutes = require('../modules/reports/reports.routes');
 const reportsController = require('../modules/reports/reports.controller');
+const settingsRoutes = require('../modules/settings/settings.routes');
 const auditRoutes = require('../modules/audit/audit.routes');
+const StockVerification = require('../modules/poultry/stock-verification/stockVerification.model');
+const { VERIFICATION_STATUS } = require('../constants/enums');
 
 const chicksRoutes = require('../modules/poultry/chicks/chicks.routes');
 const growersRoutes = require('../modules/poultry/growers/growers.routes');
@@ -88,7 +91,27 @@ router.use('/audit-logs', auditRoutes);
 // Admin aliases expected by frontend
 router.use('/admin/users', usersRoutes);
 router.use('/admin/roles', rolesRoutes);
+router.use('/admin/settings', settingsRoutes);
 router.get('/admin/permissions', authenticate, requirePermissions(perm(MODULES.ROLES, ACTIONS.READ)), rolesController.getPermissions);
+router.get('/notifications', authenticate, async (_req, res, next) => {
+  try {
+    const pending = await StockVerification.find({ status: VERIFICATION_STATUS.PENDING })
+      .sort({ submittedAt: -1 })
+      .limit(15)
+      .lean();
+    const items = pending.map((v) => ({
+      id: v._id,
+      _id: v._id,
+      title: `Pending Verification: ${v.verificationNumber}`,
+      message: `${v.entityType} awaiting Stock Verifier approval`,
+      read: false,
+      createdAt: v.submittedAt || v.createdAt,
+    }));
+    return sendSuccess(res, { message: 'Notifications fetched', data: items });
+  } catch (err) {
+    return next(err);
+  }
+});
 
 // Primary Poultry API routes
 router.use('/poultry/chicks', chicksRoutes);

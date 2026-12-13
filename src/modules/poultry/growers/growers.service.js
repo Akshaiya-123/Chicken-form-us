@@ -120,13 +120,18 @@ const listGrowerBatches = async (query = {}) => {
   const filter = {
     ...buildDateRangeFilter(query.startDate, query.endDate, 'transferDate'),
   };
-  if (query.status) filter.status = query.status;
+  if (query.status) {
+    const matched = Object.values(BATCH_STATUS).find(
+      (s) => s.toLowerCase() === String(query.status).trim().toLowerCase()
+    );
+    filter.status = matched || query.status;
+  }
   if (query.chickBatch) filter.chickBatch = query.chickBatch;
   if (query.search) {
     filter.batchNumber = new RegExp(query.search, 'i');
   }
 
-  const [items, total] = await Promise.all([
+  const [rawItems, total] = await Promise.all([
     GrowerBatch.find(filter)
       .populate('chickBatch', 'batchNumber supplier purchaseDate initialQuantity')
       .sort(sort)
@@ -135,6 +140,16 @@ const listGrowerBatches = async (query = {}) => {
       .lean(),
     GrowerBatch.countDocuments(filter),
   ]);
+
+  const items = rawItems.map((g) => ({
+    ...g,
+    id: g._id,
+    batchCode: g.batchNumber,
+    sourceChickBatchCode: g.chickBatch?.batchNumber || '',
+    remainingCount: g.currentQuantity,
+    availableCount: g.currentQuantity,
+    survivalCount: g.currentQuantity,
+  }));
 
   return { items, meta: buildPaginationMeta({ total, page, limit }) };
 };

@@ -246,10 +246,16 @@ const listBatchTransfers = async (query = {}) => {
   const filter = {
     ...buildDateRangeFilter(query.startDate, query.endDate, 'transferDate'),
   };
-  if (query.transferType) filter.transferType = query.transferType;
+  if (query.transferType) {
+    filter.transferType = query.transferType;
+  } else if (query.type === 'GROWER_TO_LAYER') {
+    filter.transferType = 'GROWER_SPLIT_TO_LAYER';
+  } else if (query.type) {
+    filter.transferType = query.type;
+  }
   if (query.sourceBatchId) filter.sourceBatchId = query.sourceBatchId;
 
-  const [items, total] = await Promise.all([
+  const [rawItems, total] = await Promise.all([
     BatchTransfer.find(filter)
       .populate('splits.targetLayerBuilding', 'code name')
       .populate('createdBy', 'name email')
@@ -259,6 +265,11 @@ const listBatchTransfers = async (query = {}) => {
       .lean(),
     BatchTransfer.countDocuments(filter),
   ]);
+
+  const items = rawItems.map((t) => ({
+    ...t,
+    id: t._id,
+  }));
 
   return { items, meta: buildPaginationMeta({ total, page, limit }) };
 };

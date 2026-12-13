@@ -31,6 +31,19 @@ const calculateChickBalance = (batch) => {
   };
 };
 
+const formatChickBatch = (batch) => {
+  const obj = typeof batch.toObject === 'function' ? batch.toObject() : batch;
+  return {
+    ...obj,
+    id: obj._id,
+    batchCode: obj.batchNumber,
+    supplierName: obj.supplier,
+    quantityReceived: obj.initialQuantity,
+    totalMortality: obj.approvedMortality || 0,
+    remainingCount: obj.currentQuantity,
+  };
+};
+
 const createChickBatch = async (payload, actor, req) => {
   const existing = await ChickBatch.findOne({ batchNumber: payload.batchNumber });
   if (existing) throw new AppError(409, `Chick batch "${payload.batchNumber}" already exists`);
@@ -53,7 +66,7 @@ const createChickBatch = async (payload, actor, req) => {
     req,
   });
 
-  return batch;
+  return formatChickBatch(batch);
 };
 
 const listChickBatches = async (query = {}) => {
@@ -61,17 +74,23 @@ const listChickBatches = async (query = {}) => {
   const filter = {
     ...buildDateRangeFilter(query.startDate, query.endDate, 'purchaseDate'),
   };
-  if (query.status) filter.status = query.status;
+  if (query.status) {
+    const matched = Object.values(BATCH_STATUS).find(
+      (s) => s.toLowerCase() === String(query.status).trim().toLowerCase()
+    );
+    filter.status = matched || query.status;
+  }
   if (query.search) {
     const regex = new RegExp(query.search, 'i');
     filter.$or = [{ batchNumber: regex }, { supplier: regex }, { breed: regex }];
   }
 
-  const [items, total] = await Promise.all([
+  const [rawItems, total] = await Promise.all([
     ChickBatch.find(filter).sort(sort).skip(skip).limit(limit).lean(),
     ChickBatch.countDocuments(filter),
   ]);
 
+  const items = rawItems.map(formatChickBatch);
   return { items, meta: buildPaginationMeta({ total, page, limit }) };
 };
 
@@ -83,7 +102,7 @@ const getChickBatchById = async (id) => {
     .lean();
   if (!batch) throw new AppError(404, 'Chick batch not found');
   return {
-    ...batch,
+    ...formatChickBatch(batch),
     balanceSummary: calculateChickBalance(batch),
   };
 };

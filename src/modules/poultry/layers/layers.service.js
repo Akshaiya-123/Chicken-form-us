@@ -44,10 +44,16 @@ const listLayerBuildings = async (query = {}) => {
     filter.$or = [{ code: regex }, { name: regex }];
   }
 
-  const [items, total] = await Promise.all([
+  const [rawItems, total] = await Promise.all([
     LayerBuilding.find(filter).sort(sort).skip(skip).limit(limit).lean(),
     LayerBuilding.countDocuments(filter),
   ]);
+
+  const items = rawItems.map((b) => ({
+    ...b,
+    id: b._id,
+    layerName: b.name,
+  }));
 
   return { items, meta: buildPaginationMeta({ total, page, limit }) };
 };
@@ -392,7 +398,7 @@ const listLayerAllocations = async (query = {}) => {
   if (query.status) filter.status = query.status;
   if (query.search) filter.subBatchCode = new RegExp(query.search, 'i');
 
-  const [items, total] = await Promise.all([
+  const [rawItems, total] = await Promise.all([
     LayerAllocation.find(filter)
       .populate('layerBuilding', 'code name')
       .populate('parentGrowerBatch', 'batchNumber')
@@ -403,6 +409,14 @@ const listLayerAllocations = async (query = {}) => {
       .lean(),
     LayerAllocation.countDocuments(filter),
   ]);
+
+  const items = rawItems.map((a) => ({
+    ...a,
+    id: a._id,
+    batchCode: a.subBatchCode,
+    layerName: a.layerBuilding?.name || '',
+    birdCount: a.currentQuantity,
+  }));
 
   return { items, meta: buildPaginationMeta({ total, page, limit }) };
 };

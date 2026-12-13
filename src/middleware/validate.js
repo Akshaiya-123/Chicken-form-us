@@ -30,7 +30,9 @@ const validate = (schemas = {}) => (req, _res, next) => {
   if (schemas.body) {
     const parsed = schemas.body.safeParse(req.body || {});
     if (!parsed.success) {
-      return next(new AppError(400, 'Validation failed', formatZodIssues(parsed.error.issues), 'VALIDATION_ERROR'));
+      const issues = formatZodIssues(parsed.error.issues);
+      const summary = issues.map((i) => (i.path ? `${i.path}: ${i.message}` : i.message)).join('; ');
+      return next(new AppError(400, summary ? `Validation failed (${summary})` : 'Validation failed', issues, 'VALIDATION_ERROR'));
     }
     req.validated.body = parsed.data;
     req.body = parsed.data;
